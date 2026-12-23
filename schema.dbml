@@ -1,0 +1,101 @@
+Table customers {
+  customer_id varchar(32) [pk, not null]
+  customer_unique_id varchar(32) [not null]
+  customer_zip_code_prefix varchar(5) [not null]
+  customer_city varchar(100) [not null]
+  customer_state varchar(10) [not null]
+}
+
+Table orders {
+  order_id varchar(32) [pk, not null]
+  customer_id varchar(32) [not null]
+  order_status varchar(30) [not null]
+  order_purchase_timestamp timestamp [not null]
+  order_approved_at timestamp
+  order_delivered_carrier_date timestamp
+  order_delivered_customer_date timestamp
+  order_estimated_delivery_date timestamp [not null]
+}
+
+Table order_items {
+  order_id varchar(32) [not null]
+  order_item_id integer [not null]
+  product_id varchar(32) [not null]
+  seller_id varchar(32) [not null]
+  shipping_limit_date timestamp [not null]
+  price numeric(10,2) [not null]
+  freight_value numeric(10,2) [not null]
+
+  indexes {
+    (order_id, order_item_id) [pk]
+  }
+}
+
+Table order_payments {
+  order_id varchar(32) [not null]
+  payment_sequential integer [not null]
+  payment_type varchar(30) [not null]
+  payment_installments integer [not null]
+  payment_value numeric(10,2) [not null]
+
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+}
+
+Table order_reviews {
+  review_id varchar(32) [not null]
+  order_id varchar(32) [not null]
+  review_score smallint [not null]
+  review_comment_title text
+  review_comment_message text
+  review_creation_date timestamp [not null]
+  review_answer_timestamp timestamp [not null]
+
+  indexes {
+    (review_id, order_id) [pk]
+  }
+}
+
+Table products {
+  product_id varchar(32) [pk, not null]
+  product_category_name varchar(100) [not null]
+  product_name_lenght integer
+  product_description_lenght integer
+  product_photos_qty integer
+  product_weight_g numeric(10,2)
+  product_length_cm numeric(10,2)
+  product_height_cm numeric(10,2)
+  product_width_cm numeric(10,2)
+}
+
+Table sellers {
+  seller_id varchar(32) [pk, not null]
+  seller_zip_code_prefix varchar(5) [not null]
+  seller_city varchar(100) [not null]
+  seller_state varchar(10) [not null]
+}
+
+Table product_category_name_translation {
+  product_category_name varchar(100) [pk, not null]
+  product_category_name_english varchar(100) [not null]
+}
+
+Table geolocation {
+  geolocation_zip_code_prefix varchar(5) [pk, not null]
+  geolocation_lat double_precision [not null]
+  geolocation_lng double_precision [not null]
+  geolocation_city varchar(100) [not null]
+  geolocation_state varchar(10) [not null]
+}
+
+// Relationships
+Ref: orders.customer_id > customers.customer_id
+Ref: order_items.order_id > orders.order_id
+Ref: order_items.product_id > products.product_id
+Ref: order_items.seller_id > sellers.seller_id
+Ref: order_payments.order_id > orders.order_id
+Ref: order_reviews.order_id > orders.order_id
+Ref: products.product_category_name > product_category_name_translation.product_category_name
+Ref: customers.customer_zip_code_prefix > geolocation.geolocation_zip_code_prefix
+Ref: sellers.seller_zip_code_prefix > geolocation.geolocation_zip_code_prefix

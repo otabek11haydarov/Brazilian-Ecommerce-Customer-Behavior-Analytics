@@ -1,0 +1,34 @@
+# Secrets & local environment
+.env
+*.env
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+data_cleaning/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# IDE & editor metadata
+.vscode/
+data_cleaning/.vscode/
+*.session.sql
+
+# Local database backups & temporary exports
+brazilian_ecommerce.dump
+*.dump
+*.bak
+
+# Intermediate duplicate CSVs (canonical cleaned files live in cleaned_dataset/)
+data_cleaning/*.csv
+
+# Unrelated scratch / legacy superseded files
+Analyses/anlise_db.sql
+Project_Documentation.docx
+generate_documentation.py
+
+# OS & Office lock files
+~$*
+.DS_Store
+Thumbs.db
